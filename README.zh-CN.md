@@ -2,9 +2,11 @@
 
 [English](./README.md) | 简体中文
 
-[BrowserAutoAssistant (BAA)](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant) 官方独立项目模板，通过 npm 包（`@browser-auto-assistant/sdk` / `core` / `desktop` / `cli`）开发与一起编译打包桌面应用，无需在业务仓库中拷贝框架源码。
+[BrowserAutoAssistant (BAA)](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant) 官方独立项目模板，用于开发和打包独立桌面应用及插件。运行 `pnpm install` 会从指定的 GitHub Release 下载 SDK、Core、CLI 和桌面壳。
 
 ## 快速开始
+
+请先安装 Node.js 22.12 或更高版本，以及 pnpm 10 或更高版本。
 
 1. 在 GitHub 点击 **Use this template** 创建你的仓库。
 2. 将 `package.json`、`src/index.ts`、`interface.json` 与 `electron-builder.yml` 中的 `my-baa-plugin` 替换为你的项目 ID 与显示名称。

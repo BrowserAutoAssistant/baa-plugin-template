@@ -2,9 +2,11 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-Official starter template for building standalone [BrowserAutoAssistant (BAA)](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant) apps and plugins via npm packages (`@browser-auto-assistant/sdk`, `core`, `desktop`, `cli`) without copying the framework source code.
+Official starter template for building standalone [BrowserAutoAssistant (BAA)](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant) apps and plugins. `pnpm install` downloads the SDK, core, CLI, and desktop shell from the pinned GitHub Release.
 
 ## Getting Started
+
+Install Node.js 22.12 or later and pnpm 10 or later.
 
 1. Click **Use this template** on GitHub to create your repository.
 2. Replace `my-baa-plugin` in `package.json`, `src/index.ts`, `interface.json`, and `electron-builder.yml` with your project's ID and display name.

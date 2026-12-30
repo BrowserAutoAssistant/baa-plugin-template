@@ -2,5 +2,5 @@
   "interface_version": 2,
   "name": "my-baa-plugin",
   "label": "My BAA Plugin",
-  "import": ["tasks/greeting.json"]
+  "import": ["tasks/open-example.json"]
 }
