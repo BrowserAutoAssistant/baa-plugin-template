@@ -5,6 +5,16 @@
   "type": "module",
   "description": "A BrowserAutoAssistant (BAA) browser automation project",
   "license": "MIT",
+  "engines": {
+    "pnpm": ">=10"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=10",
+      "onFail": "error"
+    }
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
