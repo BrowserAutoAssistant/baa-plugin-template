@@ -3,14 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A BrowserAutoAssistant (BAA) browser automation plugin",
+  "description": "A BrowserAutoAssistant (BAA) browser automation project",
   "license": "MIT",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "dev": "baa dev",
+    "dev:watch": "baa dev --watch",
     "build": "pnpm run typecheck && baa build",
     "validate": "baa validate",
-    "dev": "baa dev --watch"
+    "build:unpack": "pnpm run typecheck && baa package --dir -c.compression=store",
+    "build:win": "pnpm run typecheck && baa package --win",
+    "build:mac": "pnpm run typecheck && baa package --mac",
+    "build:linux": "pnpm run typecheck && baa package --linux"
   },
   "dependencies": {
     "@browser-auto-assistant/sdk": "^1.0.0"
@@ -21,7 +26,10 @@
   "devDependencies": {
     "@browser-auto-assistant/cli": "^1.0.0",
     "@browser-auto-assistant/core": "^1.0.0",
+    "@browser-auto-assistant/desktop": "^1.0.0",
     "@types/node": "^22.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "playwright-core": "^1.66.1",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

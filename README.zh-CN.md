@@ -2,35 +2,38 @@
 
 [English](./README.md) | 简体中文
 
-[BrowserAutoAssistant (BAA)](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant) 官方独立业务插件模板，无需拷贝 Electron 桌面壳源码即可开发、测试与发布插件。
+[BrowserAutoAssistant (BAA)](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant) 官方独立项目模板，通过 npm 包（`@browser-auto-assistant/sdk` / `core` / `desktop` / `cli`）开发与一起编译打包桌面应用，无需在业务仓库中拷贝框架源码。
 
 ## 快速开始
 
-1. 在 GitHub 点击 **Use this template** 创建你的插件仓库。
-2. 将 `package.json`、`src/index.ts`、`interface.json` 与 `electron-builder.yml` 中的 `my-baa-plugin` 替换为你的插件 ID 与显示名称。
-3. 安装依赖并运行校验与构建：
+1. 在 GitHub 点击 **Use this template** 创建你的仓库。
+2. 将 `package.json`、`src/index.ts`、`interface.json` 与 `electron-builder.yml` 中的 `my-baa-plugin` 替换为你的项目 ID 与显示名称。
+3. 安装依赖并直接启动桌面窗口调试：
 
 ```bash
 pnpm install
-pnpm test
-pnpm build
+pnpm dev
 ```
 
-## 配合预编译 `BAA-Shell` 本地调试
-
-从 [BrowserAutoAssistant Releases](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant/releases) 下载对应平台的预编译通用桌面壳 `BAA-Shell`，然后运行：
+如果 Electron 二进制下载较慢，可在首次安装前指定镜像：
 
 ```bash
-BAA_SHELL_PATH=/path/to/BrowserAutoAssistant pnpm dev
+ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ pnpm install
 ```
 
-也可以直接用通用壳加载编译后的 `dist-plugin/` 目录：
+## 常用命令
 
 ```bash
-/path/to/BrowserAutoAssistant --project-dir=./dist-plugin
+pnpm dev            # 编译插件并直接启动本地 Electron 桌面窗口
+pnpm dev:watch      # 启动桌面窗口并监听源码改动自动重建插件
+pnpm test           # 运行单元测试（基于 @browser-auto-assistant/core/testing）
+pnpm typecheck      # 运行 TypeScript 类型检查
+pnpm build          # 编译并校验外置插件包（./dist-plugin）
+pnpm build:unpack   # 一起编译打包未封装的独立桌面应用（./dist）
+pnpm build:win / build:mac / build:linux
 ```
 
 ## 交付方式
 
-- **轻量外置插件包（默认）**：推送 git tag（如 `v0.1.0`）会自动触发 `.github/workflows/release-plugin.yml`，构建校验后打包为 `dist-plugin.zip` 发布到 GitHub Releases，供 `BAA-Shell` 用户直接加载。
-- **自有品牌独立安装包（可选）**：在 GitHub Actions 中手动触发 `.github/workflows/release-standalone.yml`，它会调用主仓库锁定版本的 Reusable Workflow，自动构建 Windows / macOS / Linux 独立安装包，无需在本仓库维护任何 Electron 源码。
+- **自有品牌独立桌面应用**：本地直接运行 `pnpm build:win` / `build:mac` / `build:linux`，或推送 `v*` tag / 手动触发 `.github/workflows/release-standalone.yml`，自动把插件与预构建 `@browser-auto-assistant/desktop` 桌面壳一起打包成 Windows / macOS / Linux 安装包并发布到 GitHub Releases。
+- **轻量外置插件包**：运行 `pnpm build`（或触发 `.github/workflows/release-plugin.yml`），仅分发 `dist-plugin.zip`。

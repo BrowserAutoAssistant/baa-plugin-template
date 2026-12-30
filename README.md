@@ -2,35 +2,38 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-Official starter template for building standalone [BrowserAutoAssistant (BAA)](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant) plugins without cloning the Electron desktop shell source code.
+Official starter template for building standalone [BrowserAutoAssistant (BAA)](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant) apps and plugins via npm packages (`@browser-auto-assistant/sdk`, `core`, `desktop`, `cli`) without copying the framework source code.
 
 ## Getting Started
 
-1. Click **Use this template** on GitHub to create your plugin repository.
-2. Replace `my-baa-plugin` in `package.json`, `src/index.ts`, `interface.json`, and `electron-builder.yml` with your plugin's ID and name.
-3. Install dependencies and run checks:
+1. Click **Use this template** on GitHub to create your repository.
+2. Replace `my-baa-plugin` in `package.json`, `src/index.ts`, `interface.json`, and `electron-builder.yml` with your project's ID and display name.
+3. Install dependencies and launch the desktop app directly:
 
 ```bash
 pnpm install
-pnpm test
-pnpm build
+pnpm dev
 ```
 
-## Local Development with Prebuilt `BAA-Shell`
-
-Download a prebuilt `BAA-Shell` binary for your OS from [BrowserAutoAssistant Releases](https://github.com/BrowserAutoAssistant/BrowserAutoAssistant/releases), then run:
+If Electron binary downloads are slow, set a mirror before installing:
 
 ```bash
-BAA_SHELL_PATH=/path/to/BrowserAutoAssistant pnpm dev
+ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ pnpm install
 ```
 
-Or load the compiled `dist-plugin/` directory directly:
+## Common Commands
 
 ```bash
-/path/to/BrowserAutoAssistant --project-dir=./dist-plugin
+pnpm dev            # Compile plugin and launch the desktop app window locally
+pnpm dev:watch      # Launch desktop app and rebuild plugin automatically on file changes
+pnpm test           # Run unit tests (using @browser-auto-assistant/core/testing)
+pnpm typecheck      # Run TypeScript type checking
+pnpm build          # Compile & validate a standalone external plugin package (./dist-plugin)
+pnpm build:unpack   # Package an unpacked standalone desktop app (./dist)
+pnpm build:win / build:mac / build:linux
 ```
 
 ## Delivery Modes
 
-- **External Plugin Package (Default)**: Push a git tag (e.g. `v0.1.0`) to trigger `.github/workflows/release-plugin.yml`, which builds, validates, and publishes a portable `dist-plugin.zip` to GitHub Releases for `BAA-Shell` users.
-- **Standalone Branded Desktop App (Optional)**: Trigger `.github/workflows/release-standalone.yml` via GitHub Actions (`workflow_dispatch`). It invokes the pinned reusable packaging workflow from `BrowserAutoAssistant/BrowserAutoAssistant` to produce Windows, macOS, and Linux installers without keeping Electron sources in this repo.
+- **Standalone Branded Desktop App**: Run `pnpm build:win` / `build:mac` / `build:linux` locally, or trigger `.github/workflows/release-standalone.yml` (push a `v*` tag or run manually) to package your plugin together with the prebuilt `@browser-auto-assistant/desktop` shell into Windows, macOS, and Linux installers.
+- **Lightweight External Plugin Package**: Run `pnpm build` (or `.github/workflows/release-plugin.yml`) to distribute only `dist-plugin.zip`.

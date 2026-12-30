@@ -1,5 +1,5 @@
-# Standalone installer configuration (used by the optional standalone packaging workflow).
-# Replace appId and productName before publishing a branded desktop app.
+# Standalone installer configuration (used by `baa package`).
+# Replace appId and productName before publishing your desktop app.
 appId: com.example.mybaaplugin
 productName: MyBAAPlugin
 artifactName: ${productName}-${version}-${os}-${arch}.${ext}
@@ -13,10 +13,8 @@ files:
   - node_modules/**/*
 
 extraResources:
-  - from: interface.json
-    to: interface.json
-  - from: tasks
-    to: tasks
+  - from: bundled-plugin
+    to: bundled-plugin
 
 asar: true
 
