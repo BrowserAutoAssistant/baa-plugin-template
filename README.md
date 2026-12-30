@@ -23,6 +23,16 @@ If Electron binary downloads are slow, set a mirror before installing:
 ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ pnpm install
 ```
 
+## Example Tasks
+
+The desktop task list includes three workflows for the public [Books to Scrape sandbox](https://books.toscrape.com/).
+
+- **Look up a mystery book** opens Mystery page 2, finds *The Mysterious Affair at Styles*, and reports its price and availability.
+- **Count mystery books** follows the pagination, counts the book cards once per page, and reports the page and book totals.
+- **Find the cheapest in-stock travel book** compares the Travel listings, opens the first book at the lowest in-stock price, and verifies its details.
+
+The pipelines in `src/pipelines/` give each node one responsibility. A click node recognizes its target and clicks the matched locator. A later node checks the resulting page. Run the examples from the desktop task list to see the results in the log. `pnpm test` runs offline.
+
 ## Common Commands
 
 ```bash

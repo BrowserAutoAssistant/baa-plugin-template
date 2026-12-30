@@ -23,6 +23,16 @@ pnpm dev
 ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ pnpm install
 ```
 
+## 样板任务
+
+桌面任务列表自带三个示例，使用公开的 [Books to Scrape 沙盒](https://books.toscrape.com/)。
+
+- **Look up a mystery book** 进入 Mystery 第 2 页，打开 *The Mysterious Affair at Styles*，报告价格和库存。
+- **Count mystery books** 沿分页链接逐页统计图书卡片，汇报总页数和图书总数。
+- **Find the cheapest in-stock travel book** 打开 Travel 分类里价格最低的现货并核对详情。同价时取列表中排在最前的一本。
+
+`src/pipelines/` 中的节点各有明确职责。点击节点识别目标后直接操作命中的定位器，后继节点确认页面状态。可从桌面任务列表运行示例，在任务日志里查看结果。`pnpm test` 离线运行。
+
 ## 常用命令
 
 ```bash

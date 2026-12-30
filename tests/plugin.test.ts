@@ -9,10 +9,13 @@ describe('my-baa-plugin', () => {
     const pipeline = resolvePluginPipeline(projectPlugin)
     const projectInterface = loadProjectInterface(resolve('interface.json'), pipeline)
 
-    expect(projectInterface.task).toHaveLength(1)
-    expect(projectInterface.task[0]).toMatchObject({
-      name: 'open_example',
-      entry: 'open_example'
-    })
+    expect(projectInterface.task.map(({ name, entry }) => ({ name, entry }))).toEqual([
+      { name: 'lookup_mystery_book', entry: 'lookup_mystery_book' },
+      { name: 'count_mystery_books', entry: 'count_mystery_books' },
+      { name: 'find_cheapest_travel_book', entry: 'find_cheapest_travel_book' }
+    ])
+    for (const { entry } of projectInterface.task) {
+      expect(pipeline[entry]?.action).toBeTypeOf('function')
+    }
   })
 })

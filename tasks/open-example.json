@@ -1,9 +1,0 @@
-{
-  "task": [
-    {
-      "name": "open_example",
-      "label": "Open example.com",
-      "entry": "open_example"
-    }
-  ]
-}

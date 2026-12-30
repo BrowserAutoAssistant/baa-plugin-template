@@ -1,0 +1,19 @@
+{
+  "task": [
+    {
+      "name": "lookup_mystery_book",
+      "label": "Look up a mystery book",
+      "entry": "lookup_mystery_book"
+    },
+    {
+      "name": "count_mystery_books",
+      "label": "Count mystery books",
+      "entry": "count_mystery_books"
+    },
+    {
+      "name": "find_cheapest_travel_book",
+      "label": "Find the cheapest in-stock travel book",
+      "entry": "find_cheapest_travel_book"
+    }
+  ]
+}
