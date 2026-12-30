@@ -1,0 +1,49 @@
+# Standalone installer configuration (used by the optional standalone packaging workflow).
+# Replace appId and productName before publishing a branded desktop app.
+appId: com.example.mybaaplugin
+productName: MyBAAPlugin
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+
+directories:
+  output: dist
+
+files:
+  - out/**/*
+  - package.json
+  - node_modules/**/*
+
+extraResources:
+  - from: interface.json
+    to: interface.json
+  - from: tasks
+    to: tasks
+
+asar: true
+
+win:
+  target:
+    - target: zip
+      arch:
+        - x64
+    - target: nsis
+      arch:
+        - x64
+
+mac:
+  category: public.app-category.utilities
+  identity: null
+  target:
+    - target: zip
+      arch:
+        - arm64
+        - x64
+
+linux:
+  category: Utility
+  target:
+    - target: tar.gz
+      arch:
+        - x64
+    - target: AppImage
+      arch:
+        - x64

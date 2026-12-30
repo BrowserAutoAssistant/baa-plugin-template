@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-plugin
+.dist-plugin-*
+dist-stage
+out
+.DS_Store
+*.log

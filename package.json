@@ -1,0 +1,29 @@
+{
+  "name": "my-baa-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A BrowserAutoAssistant (BAA) browser automation plugin",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "pnpm run typecheck && baa build",
+    "validate": "baa validate",
+    "dev": "baa dev --watch"
+  },
+  "dependencies": {
+    "@browser-auto-assistant/sdk": "^1.0.0"
+  },
+  "peerDependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "devDependencies": {
+    "@browser-auto-assistant/cli": "^1.0.0",
+    "@browser-auto-assistant/core": "^1.0.0",
+    "@types/node": "^22.0.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
